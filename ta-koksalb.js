@@ -2,7 +2,7 @@ var id = "theory_auto";
 var name = "Theory automator";
 var description = "Automates purchases and publications in theories. Based on Theory Automator by rus9384.";
 var authors = "koksal.berkay";
-var version = "1.0";
+var version = "1.1";
 var permissions = Permissions.PERFORM_GAME_ACTIONS;
 
 var theoryManager;
@@ -973,7 +973,7 @@ class T4 {
 	}
 
 	get getC1() {
-		return Utils.getStepwisePowerSum(this.c1.level, 2, 10, 0).pow(this.theory.milestoneUpgrades[0].level * 0.05 + 1);	
+		return Utils.getStepwisePowerSum(this.c1.level, 2, 10, 0).pow(this.theory.milestoneUpgrades[0].level * 0.05 + 1).max(toBig(1));	
 	}
 
 	get q() {
