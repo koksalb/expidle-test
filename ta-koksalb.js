@@ -2,7 +2,7 @@ var id = "theory_auto";
 var name = "Theory automator";
 var description = "Automates purchases and publications in theories. Based on Theory Automator by rus9384.";
 var authors = "koksal.berkay";
-var version = "1.1";
+var version = "3.0";
 var permissions = Permissions.PERFORM_GAME_ACTIONS;
 
 var theoryManager;
@@ -963,13 +963,26 @@ class T4 {
 
 		this.setPub();
 
-		this.ratio = 1 + ((this.q + 1.0) * toBig(2).pow(this.c3.level) / (toBig(2).pow(this.c2.level) * this.getC1));
+		this.ratio = toBig(1) + this.termRatio(true);
 
 		this.scheduledUpgrades = [];
 		this.scheduledLevels   = [0, 0, 0, 0, 0];
 
 		theory.secondaryEquationHeight = 35;
 
+	}
+
+	// One operation per line, so an error message points at the exact step
+	termRatio(addOne) {
+		let q = this.q;
+		if (addOne)
+			q = q + toBig(1);
+		let c3Value = toBig(2).pow(this.c3.level);
+		let c2Value = toBig(2).pow(this.c2.level);
+		let c1Value = this.getC1;
+		let top = q * c3Value;
+		let bottom = c2Value * c1Value;
+		return top / bottom;
 	}
 
 	get getC1() {
@@ -1013,7 +1026,7 @@ class T4 {
 		
 		while (this.scheduledUpgrades.length < 6) {
 
-			let k = this.q * toBig(2).pow(this.c3.level) / (toBig(2).pow(this.c2.level) * this.getC1);
+			let k = this.termRatio(false);
 			let p = k > 0 ? 1 / k : 1;
 			let c1WithWeight = this.c1.cost.getCost(this.c1.level + this.scheduledLevels[0]) * (10 + (this.c1.level % 10) / 2);
 			let q1WithWeight = this.q1.cost.getCost(this.q1.level + this.scheduledLevels[3]) * (10 + this.q1.level % 10);
@@ -1169,7 +1182,7 @@ class T4 {
 		if (this.theory.currencies[0].value == 0)
 			this.c1.buy(1);
 
-		let k = (this.q+1) * toBig(2).pow(this.c3.level) / (toBig(2).pow(this.c2.level) * this.getC1);
+		let k = this.termRatio(true);
 		let p = k > 0 ? 1 / k : 1;
 
 		let schedulerRefresh = false;
